@@ -1,0 +1,10 @@
+.documents-page {
+  width: 100%;
+}
+
+@media (max-width: 768px) {
+  .documents-page table {
+    font-size: 0.875rem;
+  }
+}
+

@@ -1,0 +1,212 @@
+/* 
+  Global Hover Effects - Sidebar Style
+  Consistent blue hover effects for all interactive components
+  Light Mode: bg-blue-50 + text-blue-600
+  Dark Mode: bg-blue-900/30 + text-blue-300
+*/
+
+/* Universal hover style - same as sidebar */
+.hover-effect-blue {
+  @apply transition-all duration-200 hover:bg-blue-50 hover:text-blue-600 hover:shadow-sm dark:hover:bg-blue-900/30 dark:hover:text-blue-300;
+}
+
+/* Dropdown Menu Items */
+[data-slot="dropdown-menu-item"] {
+  @apply transition-all duration-200 cursor-pointer;
+}
+[data-slot="dropdown-menu-item"]:hover:not([data-disabled]) {
+  @apply bg-blue-50 text-blue-600 shadow-sm dark:bg-blue-900/30 dark:text-blue-300;
+}
+
+/* Select Items */
+[data-slot="select-item"] {
+  @apply transition-all duration-200 cursor-pointer;
+}
+[data-slot="select-item"]:hover:not([data-disabled]),
+[data-slot="select-item"][data-state="checked"] {
+  @apply bg-blue-50 text-blue-600 shadow-sm dark:bg-blue-900/30 dark:text-blue-300;
+}
+
+/* Context Menu Items */
+[data-slot="context-menu-item"] {
+  @apply transition-all duration-200 cursor-pointer;
+}
+[data-slot="context-menu-item"]:hover:not([data-disabled]) {
+  @apply bg-blue-50 text-blue-600 shadow-sm dark:bg-blue-900/30 dark:text-blue-300;
+}
+
+/* Menubar Items */
+[data-slot="menubar-item"] {
+  @apply transition-all duration-200 cursor-pointer;
+}
+[data-slot="menubar-item"]:hover:not([data-disabled]) {
+  @apply bg-blue-50 text-blue-600 shadow-sm dark:bg-blue-900/30 dark:text-blue-300;
+}
+
+/* Command Items */
+[data-slot="command-item"] {
+  @apply transition-all duration-200 cursor-pointer;
+}
+[data-slot="command-item"]:hover:not([data-disabled]),
+[data-slot="command-item"][data-selected="true"] {
+  @apply bg-blue-50 text-blue-600 shadow-sm dark:bg-blue-900/30 dark:text-blue-300;
+}
+
+/* Navigation Menu */
+[data-slot="navigation-menu-trigger"] {
+  @apply transition-all duration-200 cursor-pointer;
+}
+[data-slot="navigation-menu-trigger"]:hover:not([disabled]) {
+  @apply bg-blue-50 text-blue-600 shadow-sm dark:bg-blue-900/30 dark:text-blue-300;
+}
+
+[data-slot="navigation-menu-link"] {
+  @apply transition-all duration-200 cursor-pointer;
+}
+[data-slot="navigation-menu-link"]:hover {
+  @apply bg-blue-50 text-blue-600 shadow-sm dark:bg-blue-900/30 dark:text-blue-300;
+}
+
+/* Tabs Triggers */
+[data-slot="tabs-trigger"] {
+  @apply transition-all duration-200 cursor-pointer;
+}
+[data-slot="tabs-trigger"]:hover:not([disabled]):not([data-state="active"]) {
+  @apply bg-blue-50 text-blue-600 shadow-sm dark:bg-blue-900/30 dark:text-blue-300;
+}
+
+/* Accordion Triggers */
+[data-slot="accordion-trigger"] {
+  @apply transition-all duration-200 cursor-pointer;
+}
+[data-slot="accordion-trigger"]:hover:not([disabled]) {
+  @apply text-blue-600 dark:text-blue-300;
+}
+
+/* Collapsible Triggers */
+[data-slot="collapsible-trigger"] {
+  @apply transition-all duration-200 cursor-pointer;
+}
+[data-slot="collapsible-trigger"]:hover:not([disabled]) {
+  @apply text-blue-600 dark:text-blue-300;
+}
+
+/* Toggle and Toggle Group */
+[data-slot="toggle"]:hover:not([disabled]):not([data-state="on"]),
+[data-slot="toggle-group-item"]:hover:not([disabled]):not([data-state="on"]) {
+  @apply bg-blue-50 text-blue-600 shadow-sm dark:bg-blue-900/30 dark:text-blue-300;
+}
+
+/* Radio Group Items */
+[data-slot="radio-group-item"] {
+  @apply transition-all duration-200;
+}
+
+/* Checkbox */
+[data-slot="checkbox"] {
+  @apply transition-all duration-200;
+}
+
+/* Switch */
+[data-slot="switch"] {
+  @apply transition-all duration-200;
+}
+
+/* Slider */
+[data-slot="slider-thumb"]:hover {
+  @apply shadow-md;
+}
+
+/* Cards - Interactive */
+[data-slot="card"].cursor-pointer:hover,
+[data-slot="card"][role="button"]:hover {
+  @apply shadow-lg border-blue-200 dark:border-blue-800;
+}
+
+/* Buttons */
+[data-slot="button"]:not([data-variant="ghost"]):not([data-variant="link"]):hover:not([disabled]) {
+  @apply shadow-md;
+}
+
+[data-slot="button"][data-variant="ghost"]:hover:not([disabled]) {
+  @apply bg-blue-50 text-blue-600 dark:bg-blue-900/30 dark:text-blue-300;
+}
+
+[data-slot="button"][data-variant="link"]:hover:not([disabled]) {
+  @apply text-blue-600 dark:text-blue-300 underline;
+}
+
+/* Table Rows */
+[data-slot="table-row"] {
+  @apply transition-all duration-200;
+}
+[data-slot="table-row"].cursor-pointer:hover,
+[data-slot="table-row"][role="button"]:hover {
+  @apply bg-blue-50 dark:bg-blue-900/20;
+}
+
+/* Pagination */
+[data-slot="pagination-link"] {
+  @apply transition-all duration-200 cursor-pointer;
+}
+[data-slot="pagination-link"]:hover:not([data-disabled]):not([aria-current="page"]) {
+  @apply bg-blue-50 text-blue-600 shadow-sm dark:bg-blue-900/30 dark:text-blue-300;
+}
+
+/* Breadcrumb Links */
+[data-slot="breadcrumb-link"] {
+  @apply transition-all duration-200 cursor-pointer;
+}
+[data-slot="breadcrumb-link"]:hover {
+  @apply text-blue-600 dark:text-blue-300;
+}
+
+/* Calendar Days */
+[data-slot="calendar-day"] {
+  @apply transition-all duration-200;
+}
+[data-slot="calendar-day"]:hover:not([data-disabled]):not([data-selected]) {
+  @apply bg-blue-50 text-blue-600 dark:bg-blue-900/30 dark:text-blue-300;
+}
+
+/* Sheet Trigger */
+[data-slot="sheet-trigger"]:hover:not([disabled]) {
+  @apply bg-blue-50 text-blue-600 dark:bg-blue-900/30 dark:text-blue-300;
+}
+
+/* Dialog Trigger */
+[data-slot="dialog-trigger"]:hover:not([disabled]) {
+  @apply bg-blue-50 text-blue-600 dark:bg-blue-900/30 dark:text-blue-300;
+}
+
+/* Popover Trigger */
+[data-slot="popover-trigger"]:hover:not([disabled]) {
+  @apply bg-blue-50 text-blue-600 dark:bg-blue-900/30 dark:text-blue-300;
+}
+
+/* Hover Card Trigger */
+[data-slot="hover-card-trigger"]:hover:not([disabled]) {
+  @apply bg-blue-50 text-blue-600 dark:bg-blue-900/30 dark:text-blue-300;
+}
+
+/* Tooltip Trigger */
+[data-slot="tooltip-trigger"] {
+  @apply transition-all duration-200;
+}
+
+/* Carousel Navigation */
+[data-slot="carousel-previous"]:hover:not([disabled]),
+[data-slot="carousel-next"]:hover:not([disabled]) {
+  @apply bg-blue-50 text-blue-600 shadow-md dark:bg-blue-900/30 dark:text-blue-300;
+}
+
+/* Resizable Handle */
+[data-slot="resizable-handle"]:hover {
+  @apply bg-blue-600 dark:bg-blue-400;
+}
+
+/* Drawer Trigger */
+[data-slot="drawer-trigger"]:hover:not([disabled]) {
+  @apply bg-blue-50 text-blue-600 dark:bg-blue-900/30 dark:text-blue-300;
+}
+

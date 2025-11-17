@@ -1,0 +1,10 @@
+.history-page {
+  width: 100%;
+}
+
+@media (max-width: 768px) {
+  .history-page table {
+    font-size: 0.875rem;
+  }
+}
+
