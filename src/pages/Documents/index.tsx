@@ -89,11 +89,23 @@ export default function Documents() {
   const getStatusBadge = (status: Document['status']) => {
     switch (status) {
       case 'processed':
-        return <Badge className="bg-green-500">Processed</Badge>;
+        return (
+          <Badge className="!bg-green-600 !text-white !border-green-700 dark:!bg-green-500 dark:!text-white dark:!border-green-400">
+            Processed
+          </Badge>
+        );
       case 'processing':
-        return <Badge variant="secondary">Processing</Badge>;
+        return (
+          <Badge className="!bg-amber-500 !text-white !border-amber-600 dark:!bg-amber-600 dark:!text-white dark:!border-amber-500">
+            Processing
+          </Badge>
+        );
       case 'failed':
-        return <Badge variant="destructive">Failed</Badge>;
+        return (
+          <Badge className="!bg-red-600 !text-white !border-red-700 dark:!bg-red-500 dark:!text-white dark:!border-red-400">
+            Failed
+          </Badge>
+        );
       default:
         return null;
     }
@@ -174,17 +186,17 @@ export default function Documents() {
                   </TableRow>
                 ) : (
                   filteredDocuments.map((doc) => (
-                    <TableRow key={doc.id} className="hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-colors cursor-pointer">
-                      <TableCell className="font-medium">
+                    <TableRow key={doc.id} className="transition-colors cursor-pointer">
+                      <TableCell className="font-medium text-foreground">
                         <div className="flex items-center gap-2">
                           <FileText className="h-4 w-4 text-muted-foreground" />
-                          <span className="truncate max-w-[200px]">{doc.name}</span>
+                          <span className="truncate max-w-[200px] text-foreground">{doc.name}</span>
                         </div>
                       </TableCell>
-                      <TableCell>{doc.type}</TableCell>
-                      <TableCell>{doc.size}</TableCell>
-                      <TableCell>{doc.date}</TableCell>
-                      <TableCell>{getStatusBadge(doc.status)}</TableCell>
+                      <TableCell className="text-foreground">{doc.type}</TableCell>
+                      <TableCell className="text-foreground">{doc.size}</TableCell>
+                      <TableCell className="text-foreground">{doc.date}</TableCell>
+                      <TableCell className="text-foreground">{getStatusBadge(doc.status)}</TableCell>
                       <TableCell className="text-right">
                         <DropdownMenu>
                           <DropdownMenuTrigger asChild>

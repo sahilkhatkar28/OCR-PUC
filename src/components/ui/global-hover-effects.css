@@ -123,17 +123,68 @@
   @apply shadow-lg border-blue-200 dark:border-blue-800;
 }
 
-/* Buttons */
-[data-slot="button"]:not([data-variant="ghost"]):not([data-variant="link"]):hover:not([disabled]) {
+/* Buttons - Ensure hover effects work with proper specificity */
+[data-slot="button"]:not([disabled]):hover {
   @apply shadow-md;
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
 }
 
-[data-slot="button"][data-variant="ghost"]:hover:not([disabled]) {
-  @apply bg-blue-50 text-blue-600 dark:bg-blue-900/30 dark:text-blue-300;
+/* Primary/Default buttons - darker shade on hover with visible text */
+[data-slot="button"]:not([disabled]):hover {
+  /* Check if button has primary background class */
+  background-color: hsl(var(--color-primary) / 0.9) !important;
+  color: hsl(var(--color-primary-foreground)) !important;
 }
 
-[data-slot="button"][data-variant="link"]:hover:not([disabled]) {
-  @apply text-blue-600 dark:text-blue-300 underline;
+.dark [data-slot="button"]:not([disabled]):hover {
+  background-color: hsl(var(--color-primary) / 0.8) !important;
+  color: hsl(var(--color-primary-foreground)) !important;
+}
+
+/* Outline buttons - use accent color (buttons with border but no bg-primary/bg-secondary/bg-destructive) */
+[data-slot="button"].border:hover:not([disabled]),
+button[data-slot="button"].border:hover:not([disabled]) {
+  background-color: hsl(var(--color-accent)) !important;
+  color: hsl(var(--color-accent-foreground)) !important;
+}
+
+.dark [data-slot="button"].border:hover:not([disabled]),
+.dark button[data-slot="button"].border:hover:not([disabled]) {
+  background-color: hsl(var(--color-input) / 0.6) !important;
+  color: hsl(var(--color-accent-foreground)) !important;
+}
+
+/* Secondary buttons - lighter shade on hover with visible text */
+button[data-slot="button"]:hover:not([disabled])[class*="bg-secondary"]:not([class*="border"]) {
+  background-color: hsl(var(--color-secondary) / 0.8) !important;
+  color: hsl(var(--color-secondary-foreground)) !important;
+}
+
+.dark button[data-slot="button"]:hover:not([disabled])[class*="bg-secondary"]:not([class*="border"]) {
+  background-color: hsl(var(--color-secondary) / 0.7) !important;
+  color: hsl(var(--color-secondary-foreground)) !important;
+}
+
+/* Destructive buttons - darker shade on hover with visible white text */
+button[data-slot="button"]:hover:not([disabled])[class*="bg-destructive"] {
+  background-color: hsl(var(--color-destructive) / 0.9) !important;
+  color: hsl(var(--color-destructive-foreground)) !important;
+}
+
+.dark button[data-slot="button"]:hover:not([disabled])[class*="bg-destructive"] {
+  background-color: hsl(var(--color-destructive) / 0.8) !important;
+  color: hsl(var(--color-destructive-foreground)) !important;
+}
+
+/* Ghost buttons - accent background on hover (no bg classes, no border) */
+button[data-slot="button"]:hover:not([disabled]):not([class*="bg-primary"]):not([class*="bg-secondary"]):not([class*="bg-destructive"]):not([class*="border"]):not([class*="link"]) {
+  background-color: hsl(var(--color-accent)) !important;
+  color: hsl(var(--color-accent-foreground)) !important;
+}
+
+.dark button[data-slot="button"]:hover:not([disabled]):not([class*="bg-primary"]):not([class*="bg-secondary"]):not([class*="bg-destructive"]):not([class*="border"]):not([class*="link"]) {
+  background-color: hsl(var(--color-accent) / 0.6) !important;
+  color: hsl(var(--color-accent-foreground)) !important;
 }
 
 /* Table Rows */
@@ -141,8 +192,95 @@
   @apply transition-all duration-200;
 }
 [data-slot="table-row"].cursor-pointer:hover,
-[data-slot="table-row"][role="button"]:hover {
-  @apply bg-blue-50 dark:bg-blue-900/20;
+[data-slot="table-row"][role="button"]:hover,
+tr[data-slot="table-row"]:hover,
+tr.cursor-pointer:hover {
+  @apply bg-blue-50 dark:bg-blue-100;
+  /* Ensure all text remains visible on hover - black text */
+  color: #1f2937 !important;
+}
+
+/* Ensure table cells maintain text visibility on row hover - Light Mode */
+[data-slot="table-row"]:hover [data-slot="table-cell"],
+tr:hover td,
+tr:hover th {
+  color: #1f2937 !important; /* Black text on hover */
+}
+
+/* Dark Mode - Text should be black/dark on hover */
+.dark [data-slot="table-row"]:hover [data-slot="table-cell"],
+.dark tr:hover td,
+.dark tr:hover th,
+.dark [data-slot="table-row"].cursor-pointer:hover,
+.dark [data-slot="table-row"][role="button"]:hover,
+.dark tr[data-slot="table-row"]:hover,
+.dark tr.cursor-pointer:hover {
+  color: #1f2937 !important; /* Dark/black text color for dark mode hover */
+}
+
+/* Ensure ALL text elements inside table cells are black on hover */
+.dark tr:hover td,
+.dark tr:hover td *,
+.dark tr:hover td span,
+.dark tr:hover td div,
+.dark tr:hover td p,
+.dark tr:hover td strong,
+.dark tr:hover td em,
+.dark [data-slot="table-row"]:hover [data-slot="table-cell"],
+.dark [data-slot="table-row"]:hover [data-slot="table-cell"] *,
+.dark [data-slot="table-row"]:hover [data-slot="table-cell"] span,
+.dark [data-slot="table-row"]:hover [data-slot="table-cell"] div,
+.dark [data-slot="table-row"]:hover [data-slot="table-cell"] p {
+  color: #1f2937 !important; /* Dark/black text color */
+}
+
+/* Keep muted text visible but darker in dark mode */
+.dark tr:hover td .text-muted-foreground,
+.dark tr:hover td [class*="text-muted"],
+.dark [data-slot="table-row"]:hover [data-slot="table-cell"] .text-muted-foreground,
+.dark [data-slot="table-row"]:hover [data-slot="table-cell"] [class*="text-muted"] {
+  color: #4b5563 !important; /* Darker muted text */
+}
+
+/* Override any inline styles or other color classes in dark mode on hover */
+.dark tr:hover td[class*="text-"],
+.dark tr:hover td [class*="text-"]:not([class*="badge"]):not([class*="bg-"]):not([class*="text-white"]):not([class*="text-black"]) {
+  color: #1f2937 !important; /* Black text */
+}
+
+/* Ensure badges remain visible on hover - badges keep their own colors */
+[data-slot="table-row"]:hover [data-slot="badge"],
+tr:hover [data-slot="badge"],
+.dark [data-slot="table-row"]:hover [data-slot="badge"],
+.dark tr:hover [data-slot="badge"] {
+  /* Badges should maintain their own colors - don't override */
+  opacity: 1 !important;
+  /* Ensure badge text stays white/colored as intended */
+  color: inherit !important;
+}
+
+/* Badge text should not be affected by table row hover text color */
+.dark tr:hover td [data-slot="badge"],
+.dark tr:hover td [class*="badge"],
+.dark [data-slot="table-row"]:hover [data-slot="table-cell"] [data-slot="badge"],
+.dark [data-slot="table-row"]:hover [data-slot="table-cell"] [class*="badge"] {
+  color: inherit !important;
+  /* Let badge maintain its own text color (white for colored badges) */
+}
+
+/* Specific fix for failed/destructive badges in light mode */
+[data-slot="badge"][class*="bg-destructive"],
+[data-slot="badge"][class*="destructive"] {
+  background-color: hsl(var(--color-destructive)) !important;
+  color: hsl(var(--color-destructive-foreground)) !important;
+  border-color: hsl(var(--color-destructive)) !important;
+}
+
+.dark [data-slot="badge"][class*="bg-destructive"],
+.dark [data-slot="badge"][class*="destructive"] {
+  background-color: hsl(var(--color-destructive) / 0.8) !important;
+  color: hsl(var(--color-destructive-foreground)) !important;
+  border-color: hsl(var(--color-destructive) / 0.8) !important;
 }
 
 /* Pagination */
